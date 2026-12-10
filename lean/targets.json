@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-221734-8E72-YanevA163617GrayCodeClosedForm",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a$ be the sequence defined for nonnegative integers $m$ by\n\n$$\na(0)=0,\\qquad\na(2m)=2a(m),\\qquad\na(2m+1)=2a(m)+2+(-1)^m\n$$\n\nConfirm Yanev’s conjecture that for every integer $n\\ge 0$,\n\n$$\na(n)=\\left(n\\mathbin{\\operatorname{XOR}}\\left\\lfloor\\frac{n}{2}\\right\\rfloor\\right)\n+\\frac{6n+1-(-1)^n}{4}.\n$$\n\nThe exclusive-OR term is the binary reflected Gray-code value at $n$, recorded as OEIS A003188.",
+          "title": "Yanev’s Gray-code closed form for OEIS A163617",
+          "value": "The identity gives a direct formula at every nonnegative index of the recurrence by combining a binary reflected Gray-code value with a correction determined by the index and its parity."
+        },
+        "zh": {
+          "statement": "设数列 $a$ 在非负整数 $m$ 上由下式递推定义。\n\n$$\na(0)=0,\\qquad\na(2m)=2a(m),\\qquad\na(2m+1)=2a(m)+2+(-1)^m\n$$\n\n证明 Yanev 的猜想，即对每个整数 $n\\ge 0$，都有\n\n$$\na(n)=\\left(n\\mathbin{\\operatorname{XOR}}\\left\\lfloor\\frac{n}{2}\\right\\rfloor\\right)\n+\\frac{6n+1-(-1)^n}{4}.\n$$\n\n其中按位异或项是 $n$ 的二进制反射格雷码值，对应 OEIS A003188。",
+          "title": "Yanev 关于 OEIS A163617 的格雷码闭式猜想",
+          "value": "该恒等式将二进制反射格雷码值与由下标及其奇偶性决定的修正项相加，直接给出递推数列在每个非负下标处的值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Velin Yanev"
+        ],
+        "locator": "OEIS A163617, FORMULA, conjecture attributed to Velin Yanev on December 17, 2016.",
+        "path": "README.md",
+        "prior_credit": "Michael Somos authored the recurrence entry on August 1, 2009. Velin Yanev proposed the closed form on December 17, 2016. The Gray-code sequence used in the formula is OEIS A003188.",
+        "revision": "4fbb640d9c9beed6931790c32ebe10b8f2a26495",
+        "sha256": "3782f06ba4abea4096f59fe45b780ca9e9d050d02008d2d25a7bd745fbdff23b"
+      },
+      "state": "preparing",
+      "target_digest": "dd44311541e18496cc44711400cf6555fa183664b77f3ef9870aa831845bd88a"
+    }
+  }
 }
