@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Applying the displayed even rule at zero gives the consistent identity zero equals twice zero. The zero case is supplied explicitly.",
+      "clause": "zero-initialization",
+      "conclusion": "The fixed initial value selects the OEIS sequence used on the left of the universally quantified equality.",
+      "definitions": "The initial zero in natural-number even-odd recursion assigns the value zero to the sequence at zero.",
+      "dependencies": "The initializer is the zero parameter of Mathlib natural-number even-odd recursion.",
+      "hypotheses": "OEIS A163617 has offset zero and lists zero as its first term. The local Lean definition incorporates that value.",
+      "nonvacuity": "The recursive definition produces a value at zero directly and a total natural-valued sequence without a premise.",
+      "quantifiers": "The base value is fixed once at index zero for the single sequence used at every natural index.",
+      "scope_and_credit": "Somos authored the entry. The starting value identifies the relevant sequence for the later conjecture by Yanev.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The even step at zero agrees with the base value. The odd step with half-index zero gives three at index one.",
+      "clause": "even-and-odd-recurrence",
+      "conclusion": "The branches define the same recurrent sequence as the OEIS heading restricted to the offset-zero index range.",
+      "definitions": "The even branch doubles the earlier value. The odd branch doubles it and adds three for an even half-index or one for an odd half-index.",
+      "dependencies": "The definition uses Mathlib even-odd recursion and natural remainder modulo two to distinguish the two parity cases.",
+      "hypotheses": "The half-index and previous value are natural numbers. The recurrence adds its sign according to parity of the half-index.",
+      "nonvacuity": "Every positive index has a strictly smaller half-index, so the initialized recursion gives a value for each allowed index.",
+      "quantifiers": "Both equations apply at every natural half-index. Every natural index is zero, positive even, or odd.",
+      "scope_and_credit": "The recurrence is from Somos’s entry. The audit follows the nonnegative index range of the recorded sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the Gray-code term is zero. At one it is one. The floor at an odd index discards the fractional half.",
+      "clause": "forward-gray-code",
+      "conclusion": "Lean casts the natural Gray-code value to an integer for the sum, preserving the binary operation and its value.",
+      "definitions": "The Gray-code term is the bitwise exclusive OR of the index with its quotient by two in the natural numbers.",
+      "dependencies": "Mathlib natural-number bitwise exclusive OR and natural division implement the formula recorded for OEIS A003188.",
+      "hypotheses": "Both arguments of the bitwise operator are nonnegative. The quotient by two gives the floor of the ordinary half.",
+      "nonvacuity": "The bitwise operation and the quotient are defined for every natural index, including zero.",
+      "quantifiers": "One Gray-code value is used at each natural index in the universal equality.",
+      "scope_and_credit": "Yanev cites the forward Gray-code sequence A003188 in the original conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the numerator is zero. At one it is eight. The exact quotient is zero or two at these two indices.",
+      "clause": "exact-parity-correction",
+      "conclusion": "Integer division by four therefore produces the exact value of Yanev’s fraction throughout the domain.",
+      "definitions": "The numerator is six times the index plus one minus negative one raised to the index. Its entire value is divided by four.",
+      "dependencies": "The cast of the index and the signed power use integers. The parity split agrees with the identity shown in the pinned proof module.",
+      "hypotheses": "The numerator is divisible by four at every index. For twice a natural number the numerator is twelve times that number, and for twice a natural number plus one it is twelve times that number plus eight.",
+      "nonvacuity": "The integer division is total and exact on the domain. Lean introduces no premise requiring a divisibility certificate.",
+      "quantifiers": "The same integer correction is evaluated for each natural index, with its sign determined by parity of that index.",
+      "scope_and_credit": "The full fractional term comes from Yanev’s original formula. The pinned Lean file supplies an equivalent parity expression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is included, where both sides evaluate to zero. The parity cases cover every positive index.",
+      "clause": "universal-closed-form",
+      "conclusion": "The proposition asserts the positive equality at every index. The frozen Lean statement has precisely this direction and scope.",
+      "definitions": "The left side is the initialized recurrent value. The right side is its forward Gray-code term plus the indicated integer correction.",
+      "dependencies": "The frozen proposition uses Mathlib recursion, bitwise operations and integer arithmetic. The later proof is recorded in a separate pinned Trureturing module.",
+      "hypotheses": "The target uses the natural index domain and the fixed recurrence. The quotient is exact throughout that domain.",
+      "nonvacuity": "Every natural index belongs to the domain, and the operands are total functions of that index.",
+      "quantifiers": "The outer Lean binder is universal over all natural indices, including zero, and matches the complete OEIS claim for this sequence.",
+      "scope_and_credit": "Yanev proposed the complete formula on December 17, 2016. Somos authored the underlying entry. Trureturing supplies the later Lean proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2acfeb897b6919bf5773515ebafcb025620f23df2af939b76d96c74fcd2105ea",
+  "repository": "lean4human/L4H-20261210-221734-8E72-YanevA163617GrayCodeClosedForm",
+  "reviewer_operation": "site-review-mys4-FYLzgvIRF8Rjn42QsoZJB7fbj5zitGJSroxIHk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The signed FORMULA line in the fixed A163617 snapshot asks for the full closed form on the zero-offset sequence. The audit aligns its initial value, both branches of the recurrence, the cited Gray-code convention, the exact integer correction and the equality at every natural index. The neighboring negative-index reflection, fibbinary comments and bitwise OR programs state separate facts.",
+  "source_digest": "3782f06ba4abea4096f59fe45b780ca9e9d050d02008d2d25a7bd745fbdff23b",
+  "target_id": "proposition"
+}
