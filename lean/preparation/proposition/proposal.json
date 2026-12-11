@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$$\na(0)=0,\\qquad\na(2m)=2a(m),\\qquad\na(2m+1)=2a(m)+2+(-1)^m\n$$",
+      "id": "zero-initialization",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  let a (n : ℕ) : ℕ :=\n    n.evenOddRec 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a$ be the sequence defined for nonnegative integers $m$ by\n\n$$\na(0)=0,\\qquad\na(2m)=2a(m),\\qquad\na(2m+1)=2a(m)+2+(-1)^m\n$$",
+      "id": "even-and-odd-recurrence",
+      "lean_fragment": "  let a (n : ℕ) : ℕ :=\n    n.evenOddRec 0\n      (fun _ value => 2 * value)\n      (fun m value => 2 * value + if m % 2 = 0 then 3 else 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na(n)=\\left(n\\mathbin{\\operatorname{XOR}}\\left\\lfloor\\frac{n}{2}\\right\\rfloor\\right)\n+\\frac{6n+1-(-1)^n}{4}.\n$$\n\nThe exclusive-OR term is the binary reflected Gray-code value at $n$, recorded as OEIS A003188.",
+      "id": "forward-gray-code",
+      "lean_fragment": "  ∀ n : ℕ,\n    (a n : ℤ) = ((n ^^^ (n / 2) : ℕ) : ℤ) +",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na(n)=\\left(n\\mathbin{\\operatorname{XOR}}\\left\\lfloor\\frac{n}{2}\\right\\rfloor\\right)\n+\\frac{6n+1-(-1)^n}{4}.\n$$\n\nThe exclusive-OR term is the binary reflected Gray-code value at $n$, recorded as OEIS A003188.\n\n## Source or original work\n\nVelin Yanev, OEIS A163617, FORMULA, conjecture dated December 17, 2016.\n\n## Definitions and assumptions\n\nThe indices start at zero. $\\operatorname{XOR}$ acts on the binary expansions of nonnegative integers. The correction term is evaluated in the integers. Its numerator is divisible by four for every $n\\ge 0$.",
+      "id": "exact-parity-correction",
+      "lean_fragment": "    (a n : ℤ) = ((n ^^^ (n / 2) : ℕ) : ℤ) +\n      (6 * (n : ℤ) + 1 - (-1 : ℤ) ^ n) / 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Confirm Yanev’s conjecture that for every integer $n\\ge 0$,\n\n$$\na(n)=\\left(n\\mathbin{\\operatorname{XOR}}\\left\\lfloor\\frac{n}{2}\\right\\rfloor\\right)\n+\\frac{6n+1-(-1)^n}{4}.\n$$\n\nThe exclusive-OR term is the binary reflected Gray-code value at $n$, recorded as OEIS A003188.",
+      "id": "universal-closed-form",
+      "lean_fragment": "  ∀ n : ℕ,\n    (a n : ℤ) = ((n ^^^ (n / 2) : ℕ) : ℤ) +\n      (6 * (n : ℤ) + 1 - (-1 : ℤ) ^ n) / 4",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4fbb640d9c9beed6931790c32ebe10b8f2a26495",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the closed form for every nonnegative index. It fixes the zero-initialized recurrence and expresses each value as the binary reflected Gray-code value plus the exact integer correction.",
+      "credit": "Michael Somos authored the OEIS entry in 2009. Velin Yanev proposed the Gray-code closed form in the formula section in 2016. The Gray-code values come from OEIS A003188. The Trureturing Blueprint records the later Lean proof as Theorem 1.4.",
+      "motivation": "The binary recurrence computes each value from the value at its half-index. A direct expression explains how the value depends on the binary digits and the parity of the index.",
+      "statement": "Let $a$ be the sequence defined for nonnegative integers $m$ by\n\n$$\na(0)=0,\\qquad\na(2m)=2a(m),\\qquad\na(2m+1)=2a(m)+2+(-1)^m\n$$\n\nConfirm Yanev’s conjecture that for every integer $n\\ge 0$,\n\n$$\na(n)=\\left(n\\mathbin{\\operatorname{XOR}}\\left\\lfloor\\frac{n}{2}\\right\\rfloor\\right)\n+\\frac{6n+1-(-1)^n}{4}.\n$$\n\nThe exclusive-OR term is the binary reflected Gray-code value at $n$, recorded as OEIS A003188.",
+      "title": "Yanev’s Gray-code closed form for OEIS A163617"
+    },
+    "zh": {
+      "contribution": "Lean 命题固定从零初始化的递推，并断言每个非负下标处的数列值等于二进制反射格雷码值与整数修正项之和。",
+      "credit": "Michael Somos 于二零零九年创建该数列条目。Velin Yanev 于二零一六年在公式栏提出闭式猜想，所用格雷码值来自 OEIS A003188。Trureturing 的 Blueprint 定理一点四登记了后来的 Lean 证明。",
+      "motivation": "这条二进制递推由下标折半后的数列值求出当前项。闭式直接说明当前项怎样取决于下标的二进制数位和奇偶性。",
+      "statement": "设数列 $a$ 在非负整数 $m$ 上由下式递推定义。\n\n$$\na(0)=0,\\qquad\na(2m)=2a(m),\\qquad\na(2m+1)=2a(m)+2+(-1)^m\n$$\n\n证明 Yanev 的猜想，即对每个整数 $n\\ge 0$，都有\n\n$$\na(n)=\\left(n\\mathbin{\\operatorname{XOR}}\\left\\lfloor\\frac{n}{2}\\right\\rfloor\\right)\n+\\frac{6n+1-(-1)^n}{4}.\n$$\n\n其中按位异或项是 $n$ 的二进制反射格雷码值，对应 OEIS A003188。",
+      "title": "Yanev 关于 OEIS A163617 的格雷码闭式猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-221734-8E72-YanevA163617GrayCodeClosedForm",
+  "review_scope": {
+    "boundary_cases": "The first sequence value and both closed-form terms are zero at index zero. The base and the even recurrence agree there. At index one the two terms are one and two.",
+    "correspondence": {
+      "conclusion": "At each natural index, the recurrent value equals the forward Gray-code value plus the exact parity-dependent fraction.",
+      "correspondence": "The natural-number even-odd recursion matches the displayed branches. The result casts the two natural-valued quantities to integers and uses integer arithmetic for the exact quotient.",
+      "definitions": "The sequence is initialized at zero and given by the two binary recurrence branches. The Gray-code component takes the bitwise exclusive OR of the index and its integer half.",
+      "hypotheses": "The recurrence half-index and the closed-form index range over the natural numbers. Exact divisibility of the correction numerator follows from parity.",
+      "reviewer": "site-review-mys4-FYLzgvIRF8Rjn42QsoZJB7fbj5zitGJSroxIHk",
+      "scope": "The claim covers every nonnegative index in OEIS A163617. The negative-index reflection into OEIS A163618 is a separate source statement.",
+      "source_statement": "The signed conjecture in the FORMULA section of OEIS A163617 identifies the complete closed form of the sequence from its initial index zero onward."
+    },
+    "dependencies": "The original conjecture cites OEIS A003188 for the Gray-code values. The frozen Lean target uses Mathlib for natural recursion, natural bitwise operations and integer parity.",
+    "domains": "Indices, recursive values and bitwise operands are natural numbers. The final addition and signed fraction are calculated in the integers.",
+    "nonvacuity": "The initialized recursion defines a total natural-valued function, and the positive equality is required at every natural index with no extra hypothesis.",
+    "preparer": "site-publication-4fbb640d9c9beed6931790c32ebe10b8f2a26495",
+    "reviewer": "site-review-mys4-FYLzgvIRF8Rjn42QsoZJB7fbj5zitGJSroxIHk",
+    "source_sha256": "3782f06ba4abea4096f59fe45b780ca9e9d050d02008d2d25a7bd745fbdff23b",
+    "target_digest": "dd44311541e18496cc44711400cf6555fa183664b77f3ef9870aa831845bd88a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Velin Yanev"
+    ],
+    "locator": "OEIS A163617, FORMULA, conjecture attributed to Velin Yanev on December 17, 2016.",
+    "path": "README.md",
+    "prior_credit": "Michael Somos authored the recurrence entry on August 1, 2009. Velin Yanev proposed the closed form on December 17, 2016. The Gray-code sequence used in the formula is OEIS A003188.",
+    "revision": "4fbb640d9c9beed6931790c32ebe10b8f2a26495",
+    "sha256": "3782f06ba4abea4096f59fe45b780ca9e9d050d02008d2d25a7bd745fbdff23b"
+  },
+  "source_digest": "3782f06ba4abea4096f59fe45b780ca9e9d050d02008d2d25a7bd745fbdff23b",
+  "sources": {
+    "README.md": {
+      "sha256": "3782f06ba4abea4096f59fe45b780ca9e9d050d02008d2d25a7bd745fbdff23b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Ring.Int.Parity\nimport Mathlib.Data.Nat.Bitwise\nimport Mathlib.Data.Nat.EvenOddRec\n\ndef wishpool_target_prop : Prop :=\n  let a (n : ℕ) : ℕ :=\n    n.evenOddRec 0\n      (fun _ value => 2 * value)\n      (fun m value => 2 * value + if m % 2 = 0 then 3 else 1)\n  ∀ n : ℕ,\n    (a n : ℤ) = ((n ^^^ (n / 2) : ℕ) : ℤ) +\n      (6 * (n : ℤ) + 1 - (-1 : ℤ) ^ n) / 4\n",
+    "state": "preparing",
+    "target_digest": "dd44311541e18496cc44711400cf6555fa183664b77f3ef9870aa831845bd88a"
+  },
+  "target_id": "proposition"
+}

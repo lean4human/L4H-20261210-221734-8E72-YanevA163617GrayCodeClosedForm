@@ -24,6 +24,30 @@
           "value": "该恒等式将二进制反射格雷码值与由下标及其奇偶性决定的修正项相加，直接给出递推数列在每个非负下标处的值。"
         }
       },
+      "review": {
+        "boundary_cases": "The first sequence value and both closed-form terms are zero at index zero. The base and the even recurrence agree there. At index one the two terms are one and two.",
+        "correspondence": {
+          "conclusion": "At each natural index, the recurrent value equals the forward Gray-code value plus the exact parity-dependent fraction.",
+          "correspondence": "The natural-number even-odd recursion matches the displayed branches. The result casts the two natural-valued quantities to integers and uses integer arithmetic for the exact quotient.",
+          "definitions": "The sequence is initialized at zero and given by the two binary recurrence branches. The Gray-code component takes the bitwise exclusive OR of the index and its integer half.",
+          "hypotheses": "The recurrence half-index and the closed-form index range over the natural numbers. Exact divisibility of the correction numerator follows from parity.",
+          "reviewer": "site-review-mys4-FYLzgvIRF8Rjn42QsoZJB7fbj5zitGJSroxIHk",
+          "scope": "The claim covers every nonnegative index in OEIS A163617. The negative-index reflection into OEIS A163618 is a separate source statement.",
+          "source_statement": "The signed conjecture in the FORMULA section of OEIS A163617 identifies the complete closed form of the sequence from its initial index zero onward."
+        },
+        "dependencies": "The original conjecture cites OEIS A003188 for the Gray-code values. The frozen Lean target uses Mathlib for natural recursion, natural bitwise operations and integer parity.",
+        "domains": "Indices, recursive values and bitwise operands are natural numbers. The final addition and signed fraction are calculated in the integers.",
+        "evidence": {
+          "audit_sha256": "c775e0ea8d05ac1f8c6f3c64cffb36b475529121749dfcec9d1cee97b601a1ba",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2acfeb897b6919bf5773515ebafcb025620f23df2af939b76d96c74fcd2105ea"
+        },
+        "nonvacuity": "The initialized recursion defines a total natural-valued function, and the positive equality is required at every natural index with no extra hypothesis.",
+        "preparer": "site-publication-4fbb640d9c9beed6931790c32ebe10b8f2a26495",
+        "reviewer": "site-review-mys4-FYLzgvIRF8Rjn42QsoZJB7fbj5zitGJSroxIHk",
+        "source_sha256": "3782f06ba4abea4096f59fe45b780ca9e9d050d02008d2d25a7bd745fbdff23b",
+        "target_digest": "dd44311541e18496cc44711400cf6555fa183664b77f3ef9870aa831845bd88a"
+      },
       "source": {
         "authors": [
           "Velin Yanev"
@@ -34,7 +58,7 @@
         "revision": "4fbb640d9c9beed6931790c32ebe10b8f2a26495",
         "sha256": "3782f06ba4abea4096f59fe45b780ca9e9d050d02008d2d25a7bd745fbdff23b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dd44311541e18496cc44711400cf6555fa183664b77f3ef9870aa831845bd88a"
     }
   }
