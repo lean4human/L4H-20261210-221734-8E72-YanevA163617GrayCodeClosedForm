@@ -20,8 +20,9 @@ private theorem correctionInt (n : ℕ) : (corr n : ℤ) = (6 * n + 1 - (-1) ^ n
 
 theorem wishpool_solution : wishpool_target_prop := by
   unfold wishpool_target_prop
+  change ∀ n : ℕ,
+    (a n : ℤ) = (gray n : ℤ) + (6 * (n : ℤ) + 1 - (-1 : ℤ) ^ n) / 4
   intro n
-  change (a n : ℤ) = (gray n : ℤ) + (6 * (n : ℤ) + 1 - (-1 : ℤ) ^ n) / 4
   rw [← correctionInt n]
   simpa only [Nat.cast_add] using
     congrArg (fun value : ℕ => (value : ℤ)) (yanev_a163617 n)
